@@ -33,6 +33,11 @@ return {
     },
   },
   pickers = {
+    oldfiles = {
+      mappings = {
+        i = { ["<C-Up>"] = "cycle_history_prev", ["<C-Down>"] = "cycle_history_next" },
+      },
+    },
     -- LSP result lists: wider file column, keep the matched line visible
     lsp_references = { fname_width = 45, show_line = true, file_ignore_patterns = {} },
     lsp_definitions = { fname_width = 45, show_line = true, file_ignore_patterns = {} },
