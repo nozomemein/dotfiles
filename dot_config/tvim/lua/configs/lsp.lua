@@ -15,6 +15,7 @@ M.servers = {
   "tailwindcss",
   "ts_ls",
   "terraformls",
+  "rumdl",
 }
 
 local function diagnostics()
