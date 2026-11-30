@@ -18,5 +18,19 @@ return {
     "blackhat-7/vellum.nvim",
     ft = "markdown",
     opts = {},
+    config = function(_, opts)
+      -- Rex supports Kitty graphics. This works around Vellum's terminal allowlist.
+      -- Remove this override when Vellum recognizes Rex.
+      if vim.env.TERM_PROGRAM == "rex" and not vim.env.TMUX and vim.api.nvim_ui_send then
+        local image = require("vellum.image")
+        local reset = image.reset
+        image.reset = function()
+          reset()
+          image.supported = true
+        end
+        image.supported = true
+      end
+      require("vellum").setup(opts)
+    end,
   },
 }
