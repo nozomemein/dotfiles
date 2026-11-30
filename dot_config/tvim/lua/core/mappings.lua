@@ -121,7 +121,18 @@ end, { desc = "whichkey query lookup" })
 
 -- general
 map("i", "jj", "<ESC>")
-map("n", "<leader>q", ":q<CR>", { desc = "Quit" })
+map("n", "<leader>q", function()
+  local windows = vim.tbl_filter(function(win)
+    return vim.fn.win_gettype(win) ~= "popup"
+  end, vim.api.nvim_tabpage_list_wins(0))
+  local editor_and_tree = #windows == 2 and vim.iter(windows):any(function(win)
+    return vim.bo[vim.api.nvim_win_get_buf(win)].filetype == "NvimTree"
+  end)
+  if editor_and_tree and vim.fn.win_gettype() ~= "popup" then
+    return #vim.api.nvim_list_tabpages() == 1 and "<cmd>qall<CR>" or "<cmd>tabclose<CR>"
+  end
+  return "<cmd>q<CR>"
+end, { desc = "Quit", expr = true })
 map("n", "<leader>Q", ":qa<CR>", { desc = "Quit all" })
 map("n", "|", "<Cmd>vsplit<CR>", { desc = "Vertical Split" })
 map("n", "\\", "<Cmd>split<CR>", { desc = "Horizontal Split" })
