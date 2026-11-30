@@ -89,6 +89,14 @@ map(
   { desc = "telescope find all files" }
 )
 
+-- markdown preview (vellum)
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "markdown",
+  callback = function(event)
+    map("n", "<leader>mp", "<cmd>Vellum<CR>", { buffer = event.buf, desc = "Vellum preview" })
+  end,
+})
+
 -- terminal (toggleterm)
 map("t", "<C-x>", "<C-\\><C-N>", { desc = "terminal escape terminal mode" })
 

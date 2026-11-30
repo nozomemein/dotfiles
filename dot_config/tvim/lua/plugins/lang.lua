@@ -13,4 +13,10 @@ return {
       vim.g.mkdp_filetypes = { "markdown" }
     end,
   },
+
+  {
+    "blackhat-7/vellum.nvim",
+    ft = "markdown",
+    opts = {},
+  },
 }
