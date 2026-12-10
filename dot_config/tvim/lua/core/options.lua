@@ -6,6 +6,7 @@ o.laststatus = 3 -- global statusline (lualine globalstatus)
 o.showmode = false
 o.splitkeep = "screen"
 
+g.clipboard = "osc52"
 o.clipboard = "unnamedplus"
 o.cursorline = true
 o.cursorlineopt = "number"
