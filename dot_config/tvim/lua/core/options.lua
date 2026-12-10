@@ -6,7 +6,21 @@ o.laststatus = 3 -- global statusline (lualine globalstatus)
 o.showmode = false
 o.splitkeep = "screen"
 
-g.clipboard = "osc52"
+-- Keep the register type for local puts and avoid waiting for OSC 52 reads.
+local osc52 = require "vim.ui.clipboard.osc52"
+local clipboard = { name = "OSC 52", copy = {}, paste = {} }
+for _, register in ipairs { "+", "*" } do
+  local send = osc52.copy(register)
+  local contents
+  clipboard.copy[register] = function(lines, regtype)
+    contents = { lines, regtype }
+    send(lines)
+  end
+  clipboard.paste[register] = function()
+    return contents or { vim.fn.getreg("", 1, true), vim.fn.getregtype("") }
+  end
+end
+g.clipboard = clipboard
 o.clipboard = "unnamedplus"
 o.cursorline = true
 o.cursorlineopt = "number"
