@@ -1,5 +1,5 @@
--- Entry point. Run side by side with the default config via
---   NVIM_APPNAME=tvim nvim
+-- Entry point. Loaded through NVIM_APPNAME=tvim, which
+-- ~/.config/.zsh/common.zsh exports for every interactive shell.
 vim.g.mapleader = " "
 
 require "core"

@@ -1,7 +1,11 @@
 # tvim
 
-Personal Neovim configuration. Run it side by side with `~/.config/nvim` via
-`NVIM_APPNAME=tvim nvim` (alias `tvim`).
+Personal Neovim configuration, and the only one. It lives under its own app
+name instead of `~/.config/nvim`: `~/.config/.zsh/common.zsh` exports
+`NVIM_APPNAME=tvim`, so `nvim`, `tv`, `tvim` and `$EDITOR` all load it.
+
+A Neovim started without that variable (launched from a GUI app, for example)
+looks at `~/.config/nvim`, which this repo no longer manages.
 
 ## Layout
 

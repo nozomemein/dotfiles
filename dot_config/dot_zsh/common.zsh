@@ -1,3 +1,7 @@
+# The only Neovim config is ~/.config/tvim (see dot_config/tvim). Exporting the
+# app name makes every nvim started from an interactive shell load it,
+# including $EDITOR.
+export NVIM_APPNAME="tvim"
 export VISUAL="nvim"
 export EDITOR="nvim"
 
@@ -21,9 +25,8 @@ alias cz='chezmoi'
 alias cat='bat'
 alias ccdang="claude --dangerously-skip-permissions"
 alias codexdang="codex --dangerously-bypass-approvals-and-sandbox"
-# Alternative Neovim config, run side by side during migration (see dot_config/tvim)
-alias tvim="NVIM_APPNAME=tvim nvim"
-alias tv="tvim"
+alias tvim="nvim"
+alias tv="nvim"
 alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
 
